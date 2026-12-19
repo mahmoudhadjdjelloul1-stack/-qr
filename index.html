@@ -51,10 +51,17 @@ input[type=file]{display:none}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--nav);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--bd);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
 nav a{flex:1;text-align:center;text-decoration:none;color:var(--mu);font-size:11px;font-weight:600}
 nav a.on{color:var(--ac)}nav svg{width:26px;height:26px;display:block;margin:0 auto 2px}
+#ob{display:none;position:fixed;inset:0;z-index:30;background:var(--bg);flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px))}
+.obl{display:flex;gap:8px}.obl button{margin:0;padding:9px 4px;font-size:13px;background:var(--card);color:var(--mu);border:1.5px solid var(--bd)}.obl button.on{background:var(--soft);color:var(--ac);border-color:var(--ac)}
+.obm{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 6px}
+.obe{font-size:64px;width:128px;height:128px;border-radius:36px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));margin-bottom:26px;box-shadow:var(--sh)}
+.obm h2{font-size:26px;text-transform:none;letter-spacing:0;color:var(--tx);margin:0 0 12px}.obm p{font-size:16px;color:var(--mu);margin:0 0 12px}.obm p.obt{background:var(--soft);color:var(--ac);border-radius:14px;padding:10px 14px;font-size:14px}
+.obd{display:flex;justify-content:center;gap:8px;margin-bottom:14px}.obd i{width:8px;height:8px;border-radius:50%;background:var(--bd)}.obd i.on{width:26px;border-radius:5px;background:var(--ac)}
+#pz{display:none;margin-top:10px}#pv{display:block;margin:10px auto 12px;width:100%;max-width:230px;border-radius:10px;box-shadow:var(--sh);background:#fff}
 </style>
 </head>
 <body>
-<div id="toast"></div>
+<div id="toast"></div><div id="ob"></div>
 <div class="bar"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01M17 20h.01"/></svg></div><h1 data-i="app"></h1></div>
 
 <section class="page" id="p-gen">
@@ -69,6 +76,8 @@ nav a.on{color:var(--ac)}nav svg{width:26px;height:26px;display:block;margin:0 a
 <canvas id="qc"></canvas>
 <div class="pair"><button onclick="saveQ()" data-i="share"></button><button class="s" onclick="saveFav()" data-i="fav"></button></div>
 <button class="s" onclick="cp(R.g)" data-i="copy"></button>
+<button class="s" onclick="togglePz()" data-i="poster"></button>
+<div id="pz"><canvas id="pv"></canvas><input id="pt" oninput="pvDeb()" maxlength="30"><input id="pc" oninput="pvDeb()" maxlength="60"><div class="pair"><button onclick="posterOut('pdf')">PDF A4</button><button class="s" onclick="posterOut('png')" data-i="asimg"></button></div></div>
 <p class="mu" data-i="hq" style="text-align:center"></p>
 </div>
 </section>
@@ -96,6 +105,7 @@ nav a.on{color:var(--ac)}nav svg{width:26px;height:26px;display:block;margin:0 a
 <div class="card"><div class="seg" id="lg" style="margin:0"></div></div>
 <h2 data-i="about"></h2>
 <div class="card"><p style="margin:0" data-i="aboutT"></p></div>
+<button class="s" onclick="openOb()" data-i="intro"></button>
 </section>
 
 <nav>
@@ -1028,6 +1038,17 @@ wnote:['الصق كلمة السر في الإعدادات ← Wi‑Fi (كامي
 content:['المحتوى','Content','Contenu'],copyt:['نسخ النص','Copy text','Copier le texte'],recent:['آخر ما مسحته','Recent scans','Derniers scans'],clear:['مسح السجل','Clear history','Effacer l’historique'],nohist:['ما كاينش سجل بعد.','No history yet.','Aucun historique.'],
 fav_t:['المحفوظات','Saved','Favoris'],nofav:['ما حفظتش حتى رمز. أنشئ رمز واضغط ⭐.','Nothing saved. Create a code and tap ⭐.','Rien d’enregistré. Crée un code et touche ⭐.'],view:['عرض','View','Voir'],del:['حذف','Delete','Supprimer'],
 lang:['اللغة','Language','Langue'],about:['عن التطبيق','About','À propos'],aboutT:['كل الرموز تُنشأ داخل هاتفك ولا يتم رفع أي بيانات.','All codes are generated on your device. Nothing is uploaded.','Tous les codes sont générés sur ton appareil. Rien n’est envoyé.']};
+Object.assign(D,{
+ob1t:['اصنع رموز QR بأسلوبك','Create QR codes your way','Crée des QR à ton style'],
+ob1d:['رابط، واي فاي، واتساب، جهة اتصال وأكثر. غيّر الألوان والأشكال وزيد لوغو في الوسط.','Links, Wi‑Fi, WhatsApp, contacts and more. Change colors and shapes and add a center logo.','Liens, Wi‑Fi, WhatsApp, contacts et plus. Change couleurs et formes, ajoute un logo au centre.'],
+ob2t:['امسح أي رمز بسرعة','Scan any code instantly','Scanne n’importe quel code'],
+ob2d:['بالكاميرا أو من صورة في الألبوم. والرموز لي تعجبك تحفظها في المفضلة وترجع لها في أي وقت.','With the camera or from a photo. Save the codes you like to favorites and come back anytime.','Avec la caméra ou depuis une photo. Garde tes codes préférés en favoris et retrouve-les à tout moment.'],
+ob3t:['خصوصيتك محفوظة','Your privacy comes first','Ta vie privée d’abord'],
+ob3d:['كل شيء يخدم داخل هاتفك. بلا حساب، بلا إعلانات، وما يتبعث حتى شيء لأي سيرفر.','Everything runs on your phone. No account, no ads, nothing sent to a server.','Tout fonctionne sur ton téléphone. Pas de compte, pas de pub, rien n’est envoyé.'],
+obtip:['💡 باش تفتحه بسرعة: زر المشاركة في Safari ← Add to Home Screen','💡 For quick access: Safari Share button ← Add to Home Screen','💡 Accès rapide : bouton Partager de Safari ← Sur l’écran d’accueil'],
+next:['التالي','Next','Suivant'],skip:['تخطي','Skip','Passer'],start:['ابدأ الآن','Get started','Commencer'],intro:['👋 عرض المقدمة','👋 Show intro','👋 Revoir l’introduction']});
+Object.assign(D,{poster:['🖨️ ملصق للطباعة','🖨️ Printable poster','🖨️ Affiche imprimable'],asimg:['صورة','Image','Image'],ptit:['العنوان','Title','Titre'],pcap:['النص تحت الرمز','Text under the code','Texte sous le code'],
+cap_def:['امسح الرمز','Scan the code','Scanne le code'],cap_wifi:['امسح للاتصال بالواي فاي','Scan to join the Wi‑Fi','Scanne pour te connecter au Wi‑Fi'],cap_wa:['تواصل معنا على واتساب','Chat with us on WhatsApp','Écris-nous sur WhatsApp'],cap_geo:['اكتشف موقعنا','Find our location','Trouve-nous'],cap_vc:['احفظ جهة الاتصال','Save our contact','Enregistre notre contact']});
 function T(k){return D[k][LI]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none'},1600)}
@@ -1046,7 +1067,7 @@ function formHTML(t){
  if(t==='sms')return inp('f1',T('phone'),tel)+ta('f2','msg');
  if(t==='mail')return inp('f1',T('email'),'type="email" autocapitalize="none"')+inp('f2',T('subj'))+ta('f3','msg');
  return inp('f1',T('lat'),'inputmode="decimal"')+inp('f2',T('lng'),'inputmode="decimal"')+'<button class="s" onclick="myLoc()" style="margin-top:0">'+T('myloc')+'</button>'}
-function setT(t){gt=t;$('tiles').innerHTML=TY.map(function(k){return '<button class="tile'+(k===gt?' on':'')+'" onclick="setT(\''+k+'\')"><b>'+EM[k]+'</b>'+T('t_'+k)+'</button>'}).join('');$('form').innerHTML=formHTML(t);$('out').style.display='none';R.g=null}
+function setT(t){gt=t;$('tiles').innerHTML=TY.map(function(k){return '<button class="tile'+(k===gt?' on':'')+'" onclick="setT(\''+k+'\')"><b>'+EM[k]+'</b>'+T('t_'+k)+'</button>'}).join('');$('form').innerHTML=formHTML(t);$('out').style.display='none';$('pz').style.display='none';R.g=null}
 function myLoc(){navigator.geolocation?navigator.geolocation.getCurrentPosition(function(p){$('f1').value=p.coords.latitude.toFixed(6);$('f2').value=p.coords.longitude.toFixed(6)},function(){toast(T('locerr'))}):toast(T('locerr'))}
 function v(i){var e=$(i);return e?e.value.trim():''}
 function build(){
@@ -1080,6 +1101,42 @@ function styleUI(){
  $('lgx').innerHTML=ST.lg==='1'?'<input id="lt" maxlength="3" value="'+esc(ST.lt)+'" placeholder="'+T('ltxt')+'" oninput="ST.lt=this.value.toUpperCase();draw()" style="margin:0">':ST.lg==='2'?'<label class="btn s" for="fLg" style="margin:0">'+T('pick')+'</label><input type="file" id="fLg" accept="image/*" onchange="pickLg(this)">':''}
 function setS(k,val){ST[k]=val;styleUI();draw()}
 function pickLg(i){var f=i.files[0];if(!f)return;var im=new Image();im.onload=function(){ST.li=im;draw()};im.src=URL.createObjectURL(f)}
+/* ===== ملصق للطباعة ===== */
+function fitT(x,t,size,w){x.font='800 '+size+'px Arial,sans-serif';while(x.measureText(t).width>w&&size>70){size-=8;x.font='800 '+size+'px Arial,sans-serif'}}
+function poster(){
+ var W=2480,H=3508,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle=ST.fg;x.fillRect(0,0,W,420);
+ x.direction=LI?'ltr':'rtl';x.textAlign='center';x.textBaseline='middle';
+ var t=$('pt').value.trim(),cap=$('pc').value.trim();
+ if(t){x.fillStyle='#fff';fitT(x,t,230,W-300);x.fillText(t,W/2,215)}
+ var qs=1760,qx=(W-qs)/2,qy=760;
+ x.strokeStyle=ST.fg;x.lineWidth=16;rr(x,qx-70,qy-70,qs+140,qs+140,90);x.stroke();
+ x.drawImage(qrCanvas(R.g,ST,1800),qx,qy,qs,qs);
+ if(cap){x.fillStyle=ST.fg;fitT(x,cap,190,W-300);x.fillText(cap,W/2,qy+qs+330)}
+ x.fillStyle='#9aa';x.font='60px Arial,sans-serif';x.fillText('QR',W/2,H-140);
+ return c}
+var pvT=0;function pvDeb(){clearTimeout(pvT);pvT=setTimeout(pvDraw,250)}
+function pvDraw(){if(!R.g)return;var c=poster(),p=$('pv');p.width=310;p.height=Math.round(310*3508/2480);p.getContext('2d').drawImage(c,0,0,p.width,p.height)}
+function phPz(){$('pt').placeholder=T('ptit');$('pc').placeholder=T('pcap')}
+function togglePz(){var z=$('pz'),o=z.style.display==='block';z.style.display=o?'none':'block';
+ if(!o){phPz();$('pt').value=({wifi:'Wi‑Fi',wa:'WhatsApp',geo:T('t_geo'),vc:T('t_vc')})[gt]||'';$('pc').value=T(({wifi:'cap_wifi',wa:'cap_wa',geo:'cap_geo',vc:'cap_vc'})[gt]||'cap_def');pvDraw()}}
+function shareBlob(b,n){var f=new File([b],n,{type:b.type});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});else window.open(URL.createObjectURL(b))}
+function posterOut(k){if(!R.g)return;var c=poster();
+ if(k==='png')c.toBlob(function(b){shareBlob(b,'poster.png')},'image/png');
+ else c.toBlob(async function(b){var u8=new Uint8Array(await b.arrayBuffer());shareBlob(buildPdf([{u8:u8,w:c.width,h:c.height,W:595.28,H:841.89,dw:595.28,dh:841.89,x:0,y:0}]),'poster.pdf')},'image/jpeg',.92)}
+function buildPdf(pg){
+ var enc=new TextEncoder(),parts=[],off=0,xr=[];
+ function add(x){if(typeof x==='string')x=enc.encode(x);parts.push(x);off+=x.length}
+ function obj(n,s){xr[n]=off;add(n+' 0 obj\n'+s+'\nendobj\n')}
+ add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+ obj(2,'<</Type/Pages/Kids['+pg.map(function(_,i){return (3+i*3)+' 0 R'}).join(' ')+']/Count '+pg.length+'>>');
+ pg.forEach(function(p,i){var n=3+i*3,c='q '+p.dw.toFixed(2)+' 0 0 '+p.dh.toFixed(2)+' '+p.x.toFixed(2)+' '+p.y.toFixed(2)+' cm /Im0 Do Q';
+  obj(n,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+p.W.toFixed(2)+' '+p.H.toFixed(2)+']/Resources<</XObject<</Im0 '+(n+2)+' 0 R>>>>/Contents '+(n+1)+' 0 R>>');
+  obj(n+1,'<</Length '+c.length+'>>\nstream\n'+c+'\nendstream');
+  xr[n+2]=off;add((n+2)+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+p.w+'/Height '+p.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+p.u8.length+'>>\nstream\n');add(p.u8);add('\nendstream\nendobj\n')});
+ var N=3+pg.length*3,xo=off;add('xref\n0 '+N+'\n0000000000 65535 f \n');
+ for(var i=1;i<N;i++)add(('0000000000'+xr[i]).slice(-10)+' 00000 n \n');
+ add('trailer\n<</Size '+N+'/Root 1 0 R>>\nstartxref\n'+xo+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
 /* ===== محفوظات ===== */
 function saveFav(){if(!R.g)return;var n=prompt(T('sname'),'');if(n===null)return;var l=ls('qr_s');l.unshift({n:n||R.g.slice(0,24),t:R.g,o:{fg:ST.fg,sh:ST.sh,lg:ST.lg==='2'?'0':ST.lg,lt:ST.lt}});ls('qr_s',l.slice(0,60));toast(T('savedok'));drawFav()}
 function drawFav(){var l=ls('qr_s'),h=$('fl');
@@ -1116,16 +1173,23 @@ function show(t){R.t=t;var h='',o;
 function addH(t){var h=ls('qr_h').filter(function(x){return x!==t});h.unshift(t);ls('qr_h',h.slice(0,30));drawH()}
 function drawH(){var h=ls('qr_h');$('hl').innerHTML=h.length?h.map(function(t,i){return '<div class="hi" onclick="show(ls(\'qr_h\')['+i+'])">'+esc(t.slice(0,70))+'</div>'}).join(''):'<p class="mu" style="margin:0">'+T('nohist')+'</p>'}
 function clrH(){ls('qr_h',[]);drawH()}
+/* ===== مقدمة ===== */
+var OBI=0;
+function maybeOb(){var d=null;try{d=localStorage.getItem('qr_ob')}catch(e){}if(!d)openOb()}
+function openOb(){OBI=0;$('ob').style.display='flex';drawOb()}
+function closeOb(){try{localStorage.setItem('qr_ob','1')}catch(e){}$('ob').style.display='none'}
+function drawOb(){var E=['🔳','📷','🔒'],n=OBI+1,last=OBI===2;
+ $('ob').innerHTML='<div class="obl">'+['العربية','English','Français'].map(function(l,k){return '<button class="'+(k===LI?'on':'')+'" onclick="setLang('+k+')">'+l+'</button>'}).join('')+'</div><div class="obm"><div class="obe">'+E[OBI]+'</div><h2>'+T('ob'+n+'t')+'</h2><p>'+T('ob'+n+'d')+'</p>'+(last?'<p class="obt">'+T('obtip')+'</p>':'')+'</div><div class="obd">'+[0,1,2].map(function(i){return '<i class="'+(i===OBI?'on':'')+'"></i>'}).join('')+'</div><div><button onclick="'+(last?'closeOb()':'OBI++;drawOb()')+'">'+T(last?'start':'next')+'</button>'+(last?'':'<button class="s" onclick="closeOb()">'+T('skip')+'</button>')+'</div>'}
 /* ===== لغة ===== */
 function setLang(i){LI=i;ls('qr_l',LC[i]);var r=document.documentElement;r.lang=LC[i];r.dir=i?'ltr':'rtl';
  [].forEach.call(document.querySelectorAll('[data-i]'),function(e){e.textContent=T(e.dataset.i)});
  document.title=T('app');$('lg').innerHTML=['العربية','English','Français'].map(function(n,k){return '<button class="'+(k===LI?'on':'')+'" onclick="setLang('+k+')">'+n+'</button>'}).join('');
- setT(gt);styleUI();drawH();drawFav();$('cb').textContent=on?T('cam_off'):T('cam_on');if(!on)msg(T('aim'))}
+ setT(gt);styleUI();phPz();drawH();drawFav();$('cb').textContent=on?T('cam_off'):T('cam_on');if(!on)msg(T('aim'));if($('ob').style.display==='flex')drawOb()}
 function route(){var h=(location.hash||'#gen').slice(1);if(!$('p-'+h))h='gen';if(h!=='scan')stopCam();
  [].forEach.call(document.querySelectorAll('.page'),function(p){p.classList.toggle('on',p.id==='p-'+h)});
  [].forEach.call(document.querySelectorAll('nav a'),function(a){a.classList.toggle('on',a.dataset.n===h)});window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-(function(){var s=ls('qr_l'),l=typeof s==='string'?s:(navigator.language||'ar').slice(0,2),i=LC.indexOf(l);setLang(i<0?0:i)})();route();
+(function(){var s=ls('qr_l'),l=typeof s==='string'?s:(navigator.language||'ar').slice(0,2),i=LC.indexOf(l);setLang(i<0?0:i)})();route();maybeOb();
 </script>
 </body>
 </html>
